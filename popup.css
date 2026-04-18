@@ -1,0 +1,366 @@
+/* popup.css — Styles scoped to the extension popup (360 × auto) */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple:      #7c3aed;
+  --purple-lt:   #ede9fe;
+  --slate-900:   #0f172a;
+  --slate-700:   #334155;
+  --slate-500:   #64748b;
+  --slate-400:   #94a3b8;
+  --slate-200:   #e2e8f0;
+  --slate-100:   #f1f5f9;
+  --slate-50:    #f8fafc;
+  --green:       #059669;
+  --amber:       #d97706;
+  --red:         #dc2626;
+  --radius:      6px;
+  --font:        -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  width: 360px;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--slate-700);
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--slate-200);
+  background: var(--slate-50);
+}
+
+.logo      { font-size: 18px; color: var(--purple); line-height: 1; }
+.logo-text { font-size: 14px; font-weight: 700; color: var(--slate-900); }
+
+/* ── Tabs ─────────────────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--slate-200);
+  background: var(--slate-50);
+}
+
+.tab {
+  flex: 1;
+  padding: 9px 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-500);
+  letter-spacing: 0.2px;
+  transition: color 0.15s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover { color: var(--purple); }
+
+.tab.active {
+  color: var(--purple);
+  border-bottom-color: var(--purple);
+  background: #fff;
+}
+
+/* ── Tab Panels ──────────────────────────────────────────────────────────── */
+
+.tab-panel {
+  display: none;
+  padding: 14px 16px;
+  min-height: 180px;
+}
+
+.tab-panel.active { display: block; }
+
+/* ── Panel Header ─────────────────────────────────────────────────────────── */
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--slate-400);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+button:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+.btn-primary:hover    { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--slate-100);
+  color: var(--slate-700);
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+.btn-secondary:hover { background: var(--slate-200); }
+
+.btn-ghost {
+  background: none;
+  color: var(--slate-400);
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid var(--slate-200);
+}
+
+.btn-ghost:hover { color: var(--red); border-color: var(--red); }
+
+.btn-icon {
+  background: none;
+  color: var(--slate-400);
+  font-size: 14px;
+  padding: 4px 6px;
+  line-height: 1;
+}
+
+.btn-icon:hover { color: var(--slate-700); }
+
+/* ── Highlight Cards ─────────────────────────────────────────────────────── */
+
+.highlight-card {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.highlight-card.failed {
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+
+.hl-text {
+  font-size: 13px;
+  color: var(--slate-900);
+  line-height: 1.45;
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.hl-meta {
+  font-size: 11px;
+  color: var(--slate-400);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.hl-link {
+  color: var(--purple);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hl-link:hover { text-decoration: underline; }
+
+.hl-note {
+  font-size: 12px;
+  color: var(--slate-500);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+.hl-tags {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag {
+  background: var(--purple-lt);
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge-failed {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+.badge-retry {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+/* ── Settings Form ───────────────────────────────────────────────────────── */
+
+.field { margin-bottom: 12px; }
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--slate-400);
+  margin-bottom: 4px;
+}
+
+.input-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--slate-900);
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+input::placeholder { color: var(--slate-400); }
+
+.actions-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ── Status Messages ─────────────────────────────────────────────────────── */
+
+.status-msg {
+  font-size: 12px;
+  min-height: 16px;
+  padding: 2px 0;
+}
+
+.status-msg.success { color: var(--green); }
+.status-msg.warn    { color: var(--amber); }
+.status-msg.error   { color: var(--red);   }
+
+/* ── Help & Schema Boxes ─────────────────────────────────────────────────── */
+
+.empty-state {
+  font-size: 12px;
+  color: var(--slate-400);
+  text-align: center;
+  padding: 28px 0;
+}
+
+.help-box,
+.schema-box {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--slate-500);
+  line-height: 1.6;
+}
+
+.help-title {
+  font-weight: 700;
+  color: var(--slate-700);
+  margin-bottom: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.help-box ol {
+  padding-left: 16px;
+}
+
+.help-box li   { margin-bottom: 4px; }
+.help-box code { font-size: 11px; color: var(--purple); }
+
+.schema-box table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.schema-box th,
+.schema-box td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.schema-box th {
+  color: var(--slate-400);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.schema-box td:last-child { color: var(--slate-400); }

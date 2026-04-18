@@ -1,0 +1,8 @@
+/* styles.css — Injected into host pages alongside content.js.
+   The modal lives in a Shadow DOM (self-contained styles).
+   This file only provides the toast slide-up animation. */
+
+@keyframes nh-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}

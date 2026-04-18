@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notion Highlighter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <span class="logo">◈</span>
+    <span class="logo-text">Notion Highlighter</span>
+  </header>
+
+  <!-- Tab Bar -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="queue"      role="tab">Queue</button>
+    <button class="tab"        data-tab="highlights" role="tab">Highlights</button>
+    <button class="tab"        data-tab="settings"   role="tab">Settings</button>
+  </nav>
+
+  <!-- ── Queue Tab ──────────────────────────────────────────────────────── -->
+  <section id="tab-queue" class="tab-panel active" role="tabpanel">
+    <div class="panel-header">
+      <h2>Pending Queue</h2>
+      <button id="save-all-btn" class="btn-primary" style="display:none">
+        Save All
+      </button>
+    </div>
+    <div id="queue-list">
+      <p class="empty-state">No pending highlights</p>
+    </div>
+    <p id="queue-status" class="status-msg" aria-live="polite"></p>
+  </section>
+
+  <!-- ── Highlights Tab ─────────────────────────────────────────────────── -->
+  <section id="tab-highlights" class="tab-panel" role="tabpanel">
+    <div class="panel-header">
+      <h2>Recent Highlights</h2>
+      <button id="clear-cache-btn" class="btn-ghost" style="display:none">
+        Clear
+      </button>
+    </div>
+    <div id="highlights-list">
+      <p class="empty-state">No saved highlights yet</p>
+    </div>
+  </section>
+
+  <!-- ── Settings Tab ───────────────────────────────────────────────────── -->
+  <section id="tab-settings" class="tab-panel" role="tabpanel">
+    <h2>Notion Settings</h2>
+
+    <div class="field">
+      <label for="api-key">Notion API Key</label>
+      <div class="input-row">
+        <input
+          type="password"
+          id="api-key"
+          placeholder="secret_xxxxxxxxxxxxxxxx"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn-icon" id="toggle-key" title="Show / hide key" aria-label="Toggle visibility">
+          👁
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="database-id">Database ID</label>
+      <input
+        type="text"
+        id="database-id"
+        placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="actions-row">
+      <button id="save-settings-btn"   class="btn-primary">Save</button>
+      <button id="test-connection-btn" class="btn-secondary">Test Connection</button>
+    </div>
+
+    <p id="settings-status" class="status-msg" aria-live="polite"></p>
+
+    <div class="help-box">
+      <p class="help-title">Setup Guide</p>
+      <ol>
+        <li>Go to <strong>notion.so/my-integrations</strong> and create an integration.</li>
+        <li>Copy the <strong>Internal Integration Token</strong> (API key).</li>
+        <li>Open your Notion database → ⋯ → <strong>Add connections</strong> → select your integration.</li>
+        <li>Copy the <strong>Database ID</strong> from the URL:<br>
+            <code>notion.so/&lt;workspace&gt;/<u>DATABASE_ID</u>?v=…</code></li>
+      </ol>
+    </div>
+
+    <div class="schema-box">
+      <p class="help-title">Required Database Properties</p>
+      <table>
+        <thead><tr><th>Property</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>Title</td><td>Title</td></tr>
+          <tr><td>Highlight</td><td>Rich text</td></tr>
+          <tr><td>URL</td><td>URL</td></tr>
+          <tr><td>Domain</td><td>Rich text</td></tr>
+          <tr><td>Page Title</td><td>Rich text</td></tr>
+          <tr><td>Note</td><td>Rich text</td></tr>
+          <tr><td>Tags</td><td>Multi-select</td></tr>
+          <tr><td>Heading</td><td>Rich text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

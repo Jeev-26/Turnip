@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Notion Highlighter",
+  "version": "1.0.0",
+  "description": "Save text highlights to Notion instantly. Offline-safe with automatic retry queue.",
+
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://api.notion.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Notion Highlighter"
+  },
+
+  "commands": {
+    "save-highlight": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Save selected text to Notion"
+    }
+  }
+}
